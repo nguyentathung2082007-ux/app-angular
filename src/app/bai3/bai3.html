@@ -1,0 +1,46 @@
+<div class="card mx-auto mb-4" style="max-width: 450px;">
+  <div class="card-header text-center bg-light">
+    <span>Giải Phương Trình </span>
+    <div class="form-check form-check-inline ms-1">
+      <input class="form-check-input" type="radio" name="loaiPT" id="rbBac1" value="bac1" [(ngModel)]="loaiPT" (change)="doiLoaiPT()" />
+      <label class="form-check-label" for="rbBac1">bậc 1</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="loaiPT" id="rbBac2" value="bac2" [(ngModel)]="loaiPT" (change)="doiLoaiPT()" />
+      <label class="form-check-label" for="rbBac2">bậc 2</label>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label">Nhập số A</label>
+      <input type="number" class="form-control" [(ngModel)]="soA" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nhập số B</label>
+      <input type="number" class="form-control" [(ngModel)]="soB" />
+    </div>
+
+    @if (loaiPT === 'bac2') {
+      <div class="mb-3">
+        <label class="form-label">Nhập số C</label>
+        <input type="number" class="form-control" [(ngModel)]="soC" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nghiệm x1:</label>
+        <input type="text" class="form-control" [value]="nghiemX1" readonly />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nghiệm x2:</label>
+        <input type="text" class="form-control" [value]="nghiemX2" readonly />
+      </div>
+      <button class="btn btn-primary" (click)="tinhBac2()">Tính bậc 2</button>
+    } @else {
+      <div class="mb-3">
+        <label class="form-label">Nghiệm x:</label>
+        <input type="text" class="form-control" [value]="nghiemX" readonly />
+      </div>
+      <button class="btn btn-primary" (click)="tinhBac1()">Tính bậc 1</button>
+    }
+  </div>
+</div>
